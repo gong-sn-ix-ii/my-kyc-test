@@ -1,0 +1,61 @@
+<ion-header>
+    <ion-toolbar color="primary">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/"></ion-back-button>
+        </ion-buttons>
+        <ion-title>ยืนยันตัวตน</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+    <div class="ion-text-center" style="margin-top: 60px;">
+        <h1>ยินดีต้อนรับ</h1>
+        <p>ระบบยืนยันตัวตนอิเล็คทรอนิกส์</p>
+    </div>
+
+    <div style="margin-top: 40px;">
+        <p><strong>ขั้นตอนการยืนยัน</strong></p>
+        <ol>
+            <li>ถ่ายรูปบัตรประชาชน</li>
+            <li>ถ่ายภาพใบหน้า</li>
+            <li>ยืนยันเบอร์โทรศัพท์</li>
+            <li>ให้ความยินยอมข้อมูล</li>
+        </ol>
+    </div>
+
+</ion-content>
+
+<ion-footer class="ion-padding">
+     <ion-button expand="block" color="primary" (click)="openModal1()">
+        เริ่มยืนยันตัวตน
+    </ion-button>
+</ion-footer>
+
+<ion-modal 
+        [isOpen]="isModal1Open()" 
+        [initialBreakpoint]="0.5"
+        (didDismiss)="isModal1Open.set(false)"
+        [breakpoints]="[0, 0.5, 1]">
+    <ng-template>
+        <ion-header>
+            <ion-toolbar>
+                <ion-title>ข้อมูลที่จะเก็บ</ion-title>
+            </ion-toolbar>
+        </ion-header>
+
+        <ion-content class="ion-padding">
+            <p>เพื่อยืนยันตัวตน เราจำเป็นต้องขอข้อมูลดังนี้</p>
+            <ul>
+                <li>ภาพถ่ายบัตรประชาชน</li>
+                <li>ภาพถ่ายใบหน้า</li>
+                <li>หมายเลขโทรศัพท์</li>
+            </ul>
+        </ion-content>
+
+        <ion-footer class="ion-padding">
+            <ion-button expand="block" (click)="goToStep2()">ต่อไป</ion-button>
+            <ion-button expand="block" fill="clear" color="medium" (click)="closeAll()">ยกเลิก</ion-button>
+        </ion-footer> 
+
+    </ng-template>
+</ion-modal>
